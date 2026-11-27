@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>My Account | Ceylon Compass</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+<script src="supabase-config.js" defer></script>
+<script src="account.js" defer></script>
+
+  
+
+</head>
+
+<body class="account-page">
+
+  <main class="account-layout">
+
+    <div class="account-image">
+
+      <a class="account-brand" href="index.html">
+        ✺ CEYLON COMPASS
+      </a>
+
+      <div class="account-image-content">
+
+        <p class="eyebrow light">
+          ✦ YOUR JOURNEY BEGINS HERE
+        </p>
+
+        <h1>
+          Your island.<br>
+          <em>Your adventure.</em>
+        </h1>
+
+        <p>
+          Discover beautiful destinations, save your favorite
+          stays and create unforgettable journeys across Sri Lanka.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="account-panel">
+
+      <div class="account-card">
+
+        <a href="index.html" class="account-back">
+          ← Back to home
+        </a>
+
+        <p class="eyebrow">YOUR PERSONAL TRAVEL SPACE</p>
+
+        <h2 id="account-title">Welcome back.</h2>
+
+        <p id="account-description">
+          Sign in to continue your Sri Lankan adventure.
+        </p>
+
+        <form id="account-form">
+
+          <div class="account-field">
+            <label for="account-email">Email address</label>
+
+            <input
+              type="email"
+              id="account-email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="account-field">
+            <label for="account-password">Password</label>
+
+            <input
+              type="password"
+              id="account-password"
+              placeholder="Enter your password"
+              minlength="8"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <button type="submit" id="account-submit">
+            Sign in →
+          </button>
+
+        </form>
+
+        <p id="account-message" role="status"></p>
+
+        <div class="account-switch">
+
+          <span id="account-switch-text">
+            Don't have an account?
+          </span>
+
+          <button type="button" id="account-toggle">
+            Create an account
+          </button>
+
+        </div>
+
+        <a href="index.html" class="guest-link">
+          Continue exploring as a guest →
+        </a>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</body>
+</html>

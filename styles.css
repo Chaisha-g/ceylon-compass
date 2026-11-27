@@ -1,0 +1,4165 @@
+/* ========================================
+   CEYLON COMPASS
+   Tropical Adventure Travel Website
+======================================== */
+
+/* GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+
+
+/* ========================================
+   1. COLORS & GLOBAL STYLES
+======================================== */
+
+:root {
+    --green: #073d36;
+    --green2: #0b5c4e;
+    --lime: #e0e9ad;
+    --orange: #ef9d5a;
+    --cream: #fbf9f1;
+    --ink: #173c34;
+    --muted: #71827a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.wrap {
+    width: min(1200px, calc(100% - 64px));
+    margin: auto;
+}
+
+
+/* ========================================
+   2. NAVIGATION BAR
+======================================== */
+
+.site-header {
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 20px #0b3d3310;
+}
+
+.nav {
+    height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-weight: 800;
+    letter-spacing: 0.045em;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.brand span:not(.brand-mark) {
+    font-weight: 500;
+    color: var(--green2);
+}
+
+.brand-mark {
+    color: #e78945;
+    font-size: 30px;
+    vertical-align: middle;
+    margin-right: 7px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.nav-links > a:not(.nav-cta):hover {
+    color: #d77c3c;
+}
+
+.nav-cta {
+    padding: 13px 19px;
+    background: var(--green);
+    color: #ffffff;
+    border-radius: 5px;
+}
+
+.nav-cta:hover {
+    background: var(--green2);
+}
+
+#nav-count {
+    background: #e8efe5;
+    border-radius: 20px;
+    padding: 2px 7px;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 27px;
+}
+
+
+/* ========================================
+   3. HOMEPAGE HERO SECTION
+======================================== */
+
+.hero {
+    height: min(720px, 78vw);
+    min-height: 560px;
+    position: relative;
+    overflow: hidden;
+    background: #244f3b;
+    color: #ffffff;
+}
+
+/* YOUR SIGIRIYA PHOTO */
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+
+    background-image: url('images/sigiriya.jpeg');
+    background-size: cover;
+    background-position: center 50%;
+    background-repeat: no-repeat;
+
+    /* Keep the image at its natural sharpness */
+    transform: none;
+}
+
+/* DARK GRADIENT OVER THE PHOTO */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(4, 40, 33, 0.75) 0%,
+        rgba(4, 40, 33, 0.35) 45%,
+        rgba(4, 40, 33, 0.05) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 125px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    font-weight: 800;
+    color: #d87d3d;
+}
+
+.eyebrow.light {
+    color: #f9ca90;
+}
+
+.hero h1,
+h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.035em;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: 1.12;
+    margin: 24px 0;
+    max-width: 750px;
+}
+
+.hero h1 em {
+    color: #f4ca93;
+}
+
+.hero-sub {
+    font-size: 17px;
+    max-width: 480px;
+    line-height: 1.8;
+    color: #f2f5ec;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 17px 24px;
+    font-weight: 800;
+    font-size: 13px;
+    border-radius: 4px;
+    transition: transform 0.2s;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.button-primary {
+    background: var(--orange);
+    color: #163c34;
+}
+
+.button-ghost {
+    border: 1px solid #ffffffaa;
+    color: #ffffff;
+}
+
+.hero-foot {
+    display: flex;
+    gap: 35px;
+    font-size: 12px;
+    margin-top: 90px;
+    color: #e4f0e7;
+    flex-wrap: wrap;
+}
+
+.hero-side {
+    position: absolute;
+    z-index: 1;
+    right: 30px;
+    bottom: 38px;
+    writing-mode: vertical-rl;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+}
+
+.hero-side span {
+    color: var(--orange);
+}
+
+
+/* ========================================
+   4. INTRODUCTION SECTION
+======================================== */
+
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: center;
+    padding-top: 100px;
+    padding-bottom: 105px;
+}
+
+.intro h2,
+.section-top h2,
+.feature-band h2 {
+    font-size: clamp(35px, 4vw, 57px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.intro h2 em,
+.section-top h2 em {
+    color: #b9693f;
+}
+
+.intro > p {
+    font-size: 16px;
+    line-height: 2;
+    color: #526c62;
+    max-width: 520px;
+}
+
+
+/* ========================================
+   5. EXPLORE DESTINATIONS
+======================================== */
+
+.explore-section {
+    background: #f1f4e9;
+    padding: 90px 0 105px;
+}
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 38px;
+}
+
+.section-top h2 {
+    margin-bottom: 12px;
+}
+
+.muted {
+    color: #71827a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.section-number {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: #7d9685;
+    font-weight: 800;
+    padding-bottom: 12px;
+}
+
+
+/* ========================================
+   6. DESTINATION FILTERS & SEARCH
+======================================== */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filter {
+    background: #ffffff;
+    border: 1px solid #dbe5d7;
+    border-radius: 5px;
+    padding: 12px 17px;
+    color: #365a4b;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.filter.active {
+    background: var(--green);
+    color: #ffffff;
+    border-color: var(--green);
+}
+
+.filter span {
+    opacity: 0.6;
+}
+
+.search {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #dbe5d7;
+    border-radius: 5px;
+    padding: 0 13px;
+}
+
+.search span {
+    font-size: 24px;
+    color: #789286;
+}
+
+.search input {
+    border: 0;
+    outline: 0;
+    width: 205px;
+    padding: 12px 0;
+    font-size: 12px;
+    color: var(--ink);
+}
+
+
+/* ========================================
+   7. DESTINATION CARDS
+======================================== */
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.destination-card {
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px #143d2510;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.destination-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px #143d2520;
+}
+
+.card-photo {
+    height: 250px;
+    position: relative;
+    background: #a6bfa2;
+}
+
+.card-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: #fffef0ee;
+    color: #245346;
+    padding: 8px 11px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-meta {
+    color: #bf7649;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.card-body h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    margin: 9px 0;
+}
+
+.card-body p {
+    font-size: 13px;
+    color: #657b70;
+    line-height: 1.8;
+    min-height: 70px;
+}
+
+.card-bottom {
+    border-top: 1px solid #edf0e9;
+    margin-top: 20px;
+    padding-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.card-bottom small {
+    color: #7b9388;
+    font-weight: 700;
+}
+
+.save-button {
+    background: var(--green);
+    color: #ffffff;
+    border: 0;
+    border-radius: 4px;
+    padding: 10px 13px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.save-button.saved {
+    background: #e9efe5;
+    color: var(--green);
+}
+
+
+/* ========================================
+   8. GENERAL UTILITY CLASSES
+======================================== */
+
+.empty {
+    text-align: center;
+    padding: 35px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ========================================
+   9. FEATURE BAND
+======================================== */
+
+.feature-band {
+    background: #0b4d40;
+    color: #ffffff;
+    padding: 75px 0;
+}
+
+.feature-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr auto;
+    gap: 50px;
+    align-items: center;
+}
+
+.feature-band h2 {
+    margin: 10px 0;
+}
+
+.feature-band h2 em {
+    color: #f1bb82;
+}
+
+.feature-band p:not(.eyebrow) {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #d0e3d7;
+}
+
+
+/* ========================================
+   10. SAVED ADVENTURES
+======================================== */
+
+.saved-section {
+    padding-top: 95px;
+    padding-bottom: 110px;
+    min-height: 350px;
+}
+
+.saved-badge {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #0a5b4b;
+    background: #e6eddb;
+    padding: 12px 16px;
+    border-radius: 4px;
+}
+
+.saved-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.saved-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e9de;
+    border-radius: 6px;
+    padding: 19px 20px;
+    font-weight: 800;
+}
+
+.saved-item span {
+    font-size: 12px;
+    color: #7a8d80;
+    font-weight: 500;
+}
+
+.saved-item button,
+.text-button {
+    background: none;
+    border: 0;
+    color: #b9693f;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.text-button {
+    margin-top: 25px;
+}
+
+.saved-empty {
+    padding: 40px;
+    border: 1px dashed #c5d5c7;
+    border-radius: 6px;
+    color: #6a8073;
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+
+/* ========================================
+   11. FOOTER
+======================================== */
+
+.footer {
+    background: #062f29;
+    color: #ffffff;
+    padding: 55px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.footer p,
+.footer a:not(.brand) {
+    font-size: 12px;
+    color: #b3c9bd;
+}
+
+.footer .brand {
+    color: #ffffff;
+}
+
+.footer .brand span:not(.brand-mark) {
+    color: #b1d4c4;
+}
+
+
+/* ========================================
+   12. TOAST NOTIFICATIONS
+======================================== */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #083f36;
+    color: #ffffff;
+    padding: 14px 22px;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px #0003;
+    font-size: 13px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: 0.25s;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   13. TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 980px) {
+
+    .destination-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .feature-inner {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .feature-inner .button {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .saved-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+
+/* ========================================
+   14. MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 720px) {
+
+    .wrap {
+        width: min(100% - 36px, 1200px);
+    }
+
+    .nav {
+        height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        padding: 25px;
+        flex-direction: column;
+        align-items: stretch;
+        box-shadow: 0 12px 20px #0002;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .hero {
+        height: auto;
+        min-height: 680px;
+    }
+
+    .hero-content {
+        padding-top: 95px;
+    }
+
+    .hero h1 {
+        font-size: 60px;
+    }
+
+    .hero-foot {
+        margin-top: 65px;
+        gap: 15px;
+    }
+
+    .hero-side {
+        display: none;
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .explore-section {
+        padding: 65px 0;
+    }
+
+    .section-number {
+        display: none;
+    }
+
+    .filters {
+        gap: 8px;
+    }
+
+    .search {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .search input {
+        width: 100%;
+    }
+
+    .destination-grid,
+    .saved-list {
+        grid-template-columns: 1fr;
+    }
+
+    .card-photo {
+        height: 260px;
+    }
+
+    .feature-inner {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .feature-inner .button {
+        grid-column: auto;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .saved-section {
+        padding-top: 65px;
+        padding-bottom: 75px;
+    }
+}
+
+
+/* ========================================
+   15. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+/* ==========================================
+   CEYLON COMPASS — LIVE WEATHER SECTION
+========================================== */
+
+.weather-section {
+    background: #f1f4e9;
+    padding: 95px 0 110px;
+    scroll-margin-top: 82px;
+}
+
+.weather-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+    margin-top: 40px;
+}
+
+.weather-search-box,
+.weather-result {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 38px;
+    box-shadow: 0 12px 35px rgba(7, 61, 54, 0.07);
+    min-height: 340px;
+}
+
+.weather-search-box h3,
+.weather-result h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 27px;
+    color: #073d36;
+    margin: 0 0 15px;
+}
+
+.weather-search-box > p,
+.weather-placeholder p {
+    font-size: 14px;
+    color: #71827a;
+    line-height: 1.8;
+}
+
+#weather-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+#weather-city {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #dbe5d7;
+    border-radius: 6px;
+    padding: 15px;
+    outline: none;
+    background: #fbf9f1;
+    color: #173c34;
+}
+
+#weather-city:focus {
+    border-color: #0b5c4e;
+}
+
+.weather-button {
+    background: #073d36;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 15px 19px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.weather-button:hover {
+    background: #0b5c4e;
+}
+
+.popular-cities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.popular-cities button {
+    background: #f1f4e9;
+    color: #073d36;
+    border: 1px solid #dbe5d7;
+    border-radius: 20px;
+    padding: 9px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.popular-cities button:hover {
+    background: #e0e9ad;
+    border-color: #0b5c4e;
+}
+
+.weather-result {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.weather-placeholder {
+    text-align: center;
+}
+
+.weather-placeholder > span {
+    display: block;
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.weather-placeholder h3 {
+    font-size: 25px;
+}
+
+/* Styles for weather information returned by JavaScript */
+
+.weather-current {
+    text-align: center;
+}
+
+.weather-current .weather-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.weather-current .weather-temperature {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 65px;
+    font-weight: 700;
+    color: #073d36;
+    margin: 12px 0;
+}
+
+.weather-current .weather-description {
+    font-size: 15px;
+    color: #71827a;
+    margin-bottom: 22px;
+}
+
+.weather-details {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    border-top: 1px solid #e2e9de;
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.weather-details div {
+    text-align: center;
+}
+
+.weather-details strong {
+    display: block;
+    font-size: 17px;
+    color: #073d36;
+}
+
+.weather-details span {
+    font-size: 12px;
+    color: #71827a;
+}
+
+.weather-tip {
+    margin-top: 25px;
+    padding: 17px;
+    background: #f1f4e9;
+    border-radius: 7px;
+    color: #365a4b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Responsive layout */
+
+@media (max-width: 850px) {
+    .weather-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .weather-section {
+        padding: 65px 0;
+    }
+
+    .weather-search-box,
+    .weather-result {
+        padding: 25px;
+        min-height: 280px;
+    }
+
+    #weather-form {
+        flex-direction: column;
+    }
+
+    .weather-button {
+        width: 100%;
+    }
+}
+/* Fix Weather section scrolling */
+
+#weather {
+    scroll-margin-top: 110px;
+}
+
+/* ==========================================
+   CEYLON COMPASS — TRIP PLANNER
+========================================== */
+
+.planner-section {
+  background: #f1f3e9;
+  padding: 110px 0;
+  scroll-margin-top: 110px;
+}
+
+.planner-section .section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.planner-section h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(38px, 5vw, 64px);
+  color: #073d36;
+  margin: 15px 0;
+}
+
+.planner-section h2 em {
+  color: #b9633c;
+}
+
+.planner-section .section-number {
+  color: #789185;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.planner-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.planner-card,
+.planner-results {
+  background: white;
+  border-radius: 14px;
+  padding: 40px;
+  min-height: 540px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.035);
+}
+
+.planner-card h3,
+.planner-results h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 29px;
+  color: #073d36;
+  margin-bottom: 12px;
+}
+
+.planner-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.planner-field label {
+  font-weight: 700;
+  color: #073d36;
+  font-size: 14px;
+}
+
+.planner-field input,
+.planner-field select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d9e1d4;
+  border-radius: 7px;
+  background: #faf9f3;
+  color: #073d36;
+  font: inherit;
+}
+
+.planner-field input:focus,
+.planner-field select:focus {
+  outline: 2px solid #b9633c;
+  outline-offset: 2px;
+}
+
+.planner-field small {
+  color: #71847b;
+  font-size: 12px;
+}
+
+.planner-field select[multiple] {
+  min-height: 170px;
+}
+
+.planner-field select[multiple] option {
+  padding: 9px;
+}
+
+.planner-submit {
+  width: 100%;
+  padding: 18px;
+  margin-top: 30px;
+  background: #073d36;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.planner-submit:hover {
+  background: #b9633c;
+  transform: translateY(-2px);
+}
+
+.planner-placeholder {
+  text-align: center;
+  padding: 110px 20px;
+}
+
+.planner-icon {
+  font-size: 52px;
+  display: block;
+  margin-bottom: 25px;
+}
+
+.planner-placeholder p {
+  color: #71847b;
+  line-height: 1.8;
+  max-width: 360px;
+  margin: auto;
+}
+
+.planner-results .budget-total {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: #073d36;
+  margin: 15px 0;
+}
+
+.planner-results .budget-breakdown {
+  margin-top: 25px;
+  border-top: 1px solid #e3e8df;
+}
+
+.planner-results .budget-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e3e8df;
+  color: #526e61;
+}
+
+.planner-results .budget-row strong {
+  color: #073d36;
+}
+
+.planner-results .itinerary-list {
+  margin: 18px 0;
+  padding-left: 22px;
+  color: #526e61;
+  line-height: 2;
+}
+
+@media (max-width: 800px) {
+  .planner-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .planner-section {
+    padding: 70px 0;
+  }
+
+  .planner-card,
+  .planner-results {
+    padding: 25px;
+    min-height: auto;
+  }
+
+  .planner-section .section-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .planner-placeholder {
+    padding: 60px 15px;
+  }
+}
+
+/* ==========================================
+   CEYLON COMPASS — HOTELS & STAYS
+========================================== */
+
+.stays-section {
+  background: #fffdf8;
+  padding: 110px 0;
+  scroll-margin-top: 110px;
+}
+
+.stays-section .section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 45px;
+}
+
+.stays-section h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(38px, 5vw, 64px);
+  color: #073d36;
+  margin: 15px 0;
+}
+
+.stays-section h2 em {
+  color: #b9633c;
+}
+
+.stays-section .section-number {
+  color: #789185;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* HOTEL FILTERS */
+
+.stays-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.stays-filters select {
+  flex: 1;
+  min-width: 190px;
+  padding: 16px;
+  border: 1px solid #d9e1d4;
+  border-radius: 8px;
+  background: white;
+  color: #073d36;
+  font: inherit;
+  cursor: pointer;
+}
+
+.stays-filters select:focus {
+  outline: 2px solid #b9633c;
+  outline-offset: 2px;
+}
+
+/* HOTEL CARD GRID */
+
+.stays-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.stay-card {
+  background: white;
+  border: 1px solid #e6e9e0;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.stay-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.stay-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.stay-content {
+  padding: 25px;
+}
+
+.stay-location {
+  color: #b9633c;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.stay-content h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+  color: #073d36;
+  margin: 12px 0;
+}
+
+.stay-description {
+  color: #71847b;
+  line-height: 1.7;
+  font-size: 14px;
+  min-height: 72px;
+}
+
+.stay-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #e6e9e0;
+}
+
+.stay-price {
+  font-size: 23px;
+  font-weight: 700;
+  color: #073d36;
+}
+
+.stay-price small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: #71847b;
+}
+
+.stay-save {
+  padding: 11px 14px;
+  background: #073d36;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.stay-save:hover {
+  background: #b9633c;
+}
+
+.stay-save.saved {
+  background: #b9633c;
+}
+
+.stays-note {
+  margin-top: 30px;
+  color: #71847b;
+  font-size: 13px;
+  text-align: center;
+}
+
+.stays-empty {
+  grid-column: 1 / -1;
+  padding: 55px 20px;
+  text-align: center;
+  color: #71847b;
+  background: #f1f3e9;
+  border-radius: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+  .stays-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .stays-section {
+    padding: 70px 0;
+  }
+
+  .stays-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stays-section .section-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stay-image {
+    height: 240px;
+  }
+}
+
+/* ==========================================
+   REAL HOTELS — INTERACTIVE MAP
+========================================== */
+
+#hotel-status {
+  margin: 15px 0 20px;
+  color: #526e61;
+  font-size: 14px;
+}
+
+#hotel-map {
+  height: 420px;
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 35px;
+  background: #e8eee7;
+  overflow: hidden;
+}
+
+@media (max-width: 650px) {
+  #hotel-map {
+    height: 300px;
+  }
+}
+
+/* VIEW MORE HOTELS */
+
+.hotel-more-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+#view-more-hotels {
+  background: #073e35;
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#view-more-hotels:hover {
+  background: #e86f36;
+}
+
+#view-more-hotels[hidden] {
+  display: none;
+}
+
+
+/* ==========================================
+   CEYLON COMPASS — MULTIPAGE DESIGN
+========================================== */
+
+.inner-page-hero {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  padding: 80px 0;
+  color: white;
+  background-size: cover;
+  background-position: center;
+}
+
+.hotels-hero {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(4, 40, 32, 0.85),
+      rgba(4, 40, 32, 0.25)
+    ),
+    url("images/hotels-hero.jpg");
+}
+
+.inner-page-hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 6vw, 80px);
+  line-height: 1.08;
+  margin: 20px 0;
+  color: white;
+}
+
+.inner-page-hero h1 em {
+  color: #e9c58f;
+}
+
+.inner-page-hero p:not(.eyebrow) {
+  max-width: 560px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 30px;
+}
+
+.nav-links .nav-active {
+  color: #d76b36;
+}
+
+#stays {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 650px) {
+
+  .inner-page-hero {
+    min-height: 350px;
+    padding: 60px 0;
+  }
+
+  .inner-page-hero h1 {
+    font-size: 42px;
+  }
+
+  .inner-page-hero p:not(.eyebrow) {
+    font-size: 15px;
+  }
+
+}
+
+/* ==========================================
+   HOMEPAGE — HOTELS PREVIEW
+========================================== */
+
+.home-stays-preview {
+  padding: 90px 0;
+  background: #f8f5ed;
+}
+
+.home-stays-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.home-stays-image {
+  min-height: 440px;
+  border-radius: 18px;
+  background-image: url("images/nuwaraeliya.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.home-stays-content h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 4vw, 58px);
+  line-height: 1.15;
+  color: #073d36;
+  margin: 20px 0;
+}
+
+.home-stays-content h2 em {
+  color: #bd7045;
+}
+
+.home-stays-content > p:not(.eyebrow) {
+  color: #60756b;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.home-stays-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 30px 0;
+  color: #073d36;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+
+  .home-stays-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .home-stays-image {
+    min-height: 300px;
+  }
+
+  .home-stays-preview {
+    padding: 50px 0;
+  }
+
+}
+
+/* ==========================================
+   DESTINATIONS PAGE
+========================================== */
+
+
+  .destinations-hero {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(4, 40, 32, 0.85),
+      rgba(4, 40, 32, 0.20)
+    ),
+    url("images/explore-hero.jpg");
+}
+
+#explore {
+  scroll-margin-top: 100px;
+}
+
+/* ==========================================
+   WEATHER PAGE
+========================================== */
+
+.weather-hero {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(4, 40, 32, 0.85),
+      rgba(4, 40, 32, 0.20)
+    ),
+    url("images/weather-hero.jpg");
+}
+
+#weather {
+  scroll-margin-top: 100px;
+}
+
+ /* TRIP PLANNER PAGE */
+
+.planner-hero {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(4, 40, 32, 0.85),
+      rgba(4, 40, 32, 0.20)
+    ),
+    url("images/ella.jpg");
+}
+
+#trip-planner {
+  scroll-margin-top: 100px;
+}
+
+/* ==========================================
+   MY ADVENTURE PAGE
+========================================== */
+
+.adventure-hero {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(4, 40, 32, 0.85),
+      rgba(4, 40, 32, 0.20)
+    ),
+    url("images/adventure-hero.jpg");
+}
+
+#my-trip {
+  scroll-margin-top: 100px;
+}
+
+.adventure-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.adventure-toolbar button {
+  background: transparent;
+  border: 1px solid #073d36;
+  border-radius: 8px;
+  padding: 10px 20px;
+  color: #073d36;
+  cursor: pointer;
+}
+
+.adventure-toolbar button:hover {
+  background: #073d36;
+  color: white;
+}
+
+/* ==========================================
+   HOMEPAGE TRAVEL TOOLS
+========================================== */
+
+.home-tools-section {
+  padding: 100px 0;
+  background: #f8f5ed;
+}
+
+.home-tools-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 50px;
+}
+
+.home-tools-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 5vw, 60px);
+  color: #073d36;
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.home-tools-heading h2 em {
+  color: #bd7045;
+}
+
+.home-tools-heading > p:not(.eyebrow) {
+  color: #60756b;
+  line-height: 1.8;
+}
+
+.home-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.home-tool-card {
+  background: white;
+  padding: 35px;
+  border: 1px solid #e5e5dc;
+  border-radius: 16px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.home-tool-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(7, 61, 54, 0.10);
+}
+
+.home-tool-icon {
+  display: block;
+  font-size: 38px;
+  margin-bottom: 20px;
+}
+
+.home-tool-card h3 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  color: #073d36;
+  margin-bottom: 15px;
+}
+
+.home-tool-card p {
+  color: #60756b;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.home-tool-card a {
+  color: #bd7045;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-tool-card a:hover {
+  color: #073d36;
+}
+
+@media (max-width: 768px) {
+
+  .home-tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-tools-section {
+    padding: 60px 0;
+  }
+
+  .home-tool-card {
+    padding: 25px;
+  }
+
+}
+
+/* ==========================================
+   MY ADVENTURE — PERSONAL DASHBOARD
+========================================== */
+
+.adventure-dashboard {
+  padding: 80px 0;
+  background: #f8f5ed;
+}
+
+.adventure-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 35px 0;
+}
+
+.adventure-tabs a {
+  padding: 13px 24px;
+  background: white;
+  color: #073d36;
+  border: 1px solid #dce4dd;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.adventure-tabs a:hover {
+  background: #073d36;
+  color: white;
+}
+
+.dashboard-panel {
+  background: white;
+  border: 1px solid #e4e6df;
+  border-radius: 20px;
+  padding: 35px;
+  margin-bottom: 30px;
+  scroll-margin-top: 100px;
+}
+
+.dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.dashboard-heading h2 {
+  font-family: Georgia, serif;
+  color: #073d36;
+  font-size: clamp(24px, 3vw, 34px);
+  margin: 12px 0;
+}
+
+.dashboard-count {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 55px;
+  height: 55px;
+  background: #e8f0e8;
+  color: #073d36;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 50%;
+}
+
+.adventure-destination-grid,
+.adventure-hotel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.adventure-item {
+  border: 1px solid #e4e6df;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.adventure-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.adventure-item-content {
+  padding: 22px;
+}
+
+.adventure-item h3,
+.adventure-hotel-card h3 {
+  font-family: Georgia, serif;
+  color: #073d36;
+  font-size: 24px;
+  margin: 12px 0;
+}
+
+.adventure-item p,
+.adventure-hotel-card p {
+  color: #60756b;
+  line-height: 1.7;
+}
+
+.adventure-remove {
+  background: transparent;
+  border: 1px solid #d8b6a8;
+  border-radius: 8px;
+  color: #a54d32;
+  padding: 9px 15px;
+  cursor: pointer;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.adventure-remove:hover {
+  background: #a54d32;
+  color: white;
+}
+
+.adventure-hotel-card {
+  padding: 25px;
+  border: 1px solid #e4e6df;
+  background: #faf9f5;
+  border-radius: 14px;
+}
+
+.adventure-hotel-icon {
+  font-size: 35px;
+}
+
+.adventure-card-actions,
+.dashboard-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.adventure-card-actions a:not(.button) {
+  color: #073d36;
+  font-weight: 600;
+}
+
+.dashboard-trip {
+  background: #faf9f5;
+  padding: 30px;
+  border-radius: 14px;
+}
+
+.dashboard-trip h3 {
+  color: #073d36;
+  font-family: Georgia, serif;
+  margin-bottom: 15px;
+}
+
+.adventure-dashboard .saved-empty {
+  grid-column: 1 / -1;
+  padding: 35px;
+  border: 1px dashed #c8d5ca;
+  border-radius: 12px;
+  background: #f8faf7;
+  text-align: center;
+  color: #60756b;
+}
+
+.hotel-map-button {
+  background: transparent;
+  border: none;
+  color: #073d36;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 0;
+}
+
+.hotel-map-button:hover {
+  color: #bd7045;
+  text-decoration: underline;
+}
+
+@media (max-width: 1000px) {
+
+  .adventure-destination-grid,
+  .adventure-hotel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .adventure-dashboard {
+    padding: 45px 0;
+  }
+
+  .dashboard-panel {
+    padding: 20px;
+  }
+
+  .adventure-destination-grid,
+  .adventure-hotel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-trip {
+    padding: 20px;
+  }
+
+  .adventure-tabs a {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+  .dashboard-count {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+  }
+
+}
+
+/* HOTEL WEBSITE & BOOKING LINKS */
+
+.hotel-external-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.hotel-external-links a {
+  display: block;
+  padding: 12px 16px;
+  background: #e8f0e8;
+  color: #073d36;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.hotel-external-links a:hover {
+  background: #073d36;
+  color: white;
+}
+
+/* ==========================================
+   CEYLON COMPASS — ACCOUNT PAGE
+========================================== */
+
+.account-page {
+  margin: 0;
+  background: #f8f5ed;
+}
+
+.account-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.account-image {
+  position: relative;
+  background:
+    linear-gradient(rgba(7, 61, 54, 0.35), rgba(7, 61, 54, 0.85)),
+    url("images/ella.jpg") center/cover no-repeat;
+  color: white;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.account-brand {
+  color: white;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.account-image-content {
+  max-width: 600px;
+  margin-bottom: 60px;
+}
+
+.account-image-content h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 5vw, 80px);
+  line-height: 1.1;
+  margin: 25px 0;
+  color: white;
+}
+
+.account-image-content h1 em {
+  color: #f2bd83;
+}
+
+.account-image-content p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.account-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+}
+
+.account-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.account-back {
+  display: inline-block;
+  margin-bottom: 45px;
+  color: #60756b;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.account-card h2 {
+  font-family: Georgia, serif;
+  font-size: 48px;
+  color: #073d36;
+  margin: 18px 0;
+}
+
+#account-description {
+  color: #60756b;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+.account-field {
+  margin-bottom: 22px;
+}
+
+.account-field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #073d36;
+  margin-bottom: 10px;
+}
+
+.account-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 17px;
+  border: 1px solid #d5ded6;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+}
+
+.account-field input:focus {
+  outline: 2px solid #bd7045;
+  border-color: transparent;
+}
+
+#account-submit {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 8px;
+  background: #073d36;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#account-submit:hover {
+  background: #12594e;
+}
+
+#account-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.account-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+#account-toggle {
+  background: none;
+  border: none;
+  color: #bd7045;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guest-link {
+  display: block;
+  text-align: center;
+  margin-top: 30px;
+  color: #60756b;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+#account-message {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+#account-message.success {
+  color: #23734d;
+}
+
+#account-message.error {
+  color: #b33a30;
+}
+
+@media (max-width: 768px) {
+  .account-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .account-image {
+    min-height: 350px;
+    padding: 30px;
+  }
+
+  .account-image-content {
+    margin-bottom: 0;
+  }
+
+  .account-panel {
+    padding: 45px 25px;
+  }
+
+  .account-card h2 {
+    font-size: 38px;
+  }
+}
+
+/* ==========================================
+   NAVIGATION — ACCOUNT BUTTON
+========================================== */
+
+.nav-account {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border: 1.5px solid #073d36;
+  border-radius: 6px;
+  color: #073d36;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.nav-account:hover {
+  background: #073d36;
+  color: white;
+}
+
+.nav-account:focus-visible {
+  outline: 2px solid #bd7045;
+  outline-offset: 3px;
+}
+/* ==========================================
+   DESTINATION ACTIVITIES
+========================================== */
+
+.activities-panel {
+  margin-top: 20px;
+  border-top: 1px solid #e4e9df;
+  padding-top: 18px;
+}
+
+.activities-panel summary {
+  background: #e8f0e8;
+  color: #073d36;
+  padding: 14px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.activities-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+.activities-panel summary:hover {
+  background: #073d36;
+  color: white;
+}
+
+.activities-content {
+  margin-top: 15px;
+}
+
+.activity-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #e4e9df;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-item h4 {
+  margin: 0 0 8px;
+  color: #073d36;
+  font-size: 15px;
+}
+
+.activity-item p {
+  min-height: 0;
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.activity-item a {
+  color: #b9633c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.activity-item a:hover {
+  text-decoration: underline;
+}
+
+.destination-grid {
+  align-items: start;
+}
+
+/* ==========================================
+   CEYLON COMPASS — LOCAL FOOD PAGE
+========================================== */
+
+.food-hero {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(4, 40, 32, 0.85),
+      rgba(4, 40, 32, 0.20)
+    ),
+    url("images/food-hero.jpg");
+}
+
+.food-section {
+  background: #f1f4e9;
+  padding: 90px 0;
+  scroll-margin-top: 100px;
+}
+
+.food-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.food-filters input,
+.food-filters select {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #d9e1d4;
+  border-radius: 8px;
+  background: white;
+  color: #073d36;
+  font: inherit;
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  align-items: stretch;
+}
+
+.food-card {
+  background: white;
+  border: 1px solid #e4e6df;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.food-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(7, 61, 54, 0.08);
+}
+
+.food-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  background: #e8f0e8;
+}
+
+.food-card-content {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.food-tag {
+  color: #b9633c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.food-card h3,
+.restaurant-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 27px;
+  color: #073d36;
+  margin: 15px 0;
+}
+
+.food-card p,
+.restaurant-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #60756b;
+}
+
+.food-details {
+  border-top: 1px solid #e4e6df;
+  margin-top: 15px;
+  padding: 15px 0;
+}
+
+.food-details p {
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.food-details strong {
+  color: #073d36;
+}
+
+.food-find {
+  width: 100%;
+  border: none;
+  border-radius: 7px;
+  background: #073d36;
+  color: white;
+  font-weight: 700;
+  padding: 14px;
+  margin-top: auto;
+}
+
+.food-find:hover {
+  background: #b9633c;
+}
+
+
+/* RESTAURANT FINDER */
+
+.restaurant-section {
+  padding: 90px 0;
+  background: #fffdf8;
+  scroll-margin-top: 100px;
+}
+
+.restaurant-section h2 {
+  font-size: clamp(35px, 4vw, 57px);
+  color: #073d36;
+}
+
+.restaurant-section h2 em {
+  color: #b9633c;
+}
+
+.restaurant-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.restaurant-filters .planner-submit {
+  margin: 0;
+}
+
+.restaurant-disclaimer {
+  padding: 16px 20px;
+  background: #f1f4e9;
+  border-radius: 8px;
+  color: #60756b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.food-search-link {
+  display: inline-block;
+  padding: 14px 20px;
+  margin: 15px 0;
+  background: #e8f0e8;
+  color: #073d36;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.food-search-link:hover {
+  background: #073d36;
+  color: white;
+}
+
+#restaurant-status {
+  color: #60756b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+#restaurant-map {
+  width: 100%;
+  height: 420px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e8f0e8;
+  margin: 25px 0 35px;
+}
+
+.restaurant-card {
+  background: white;
+  border: 1px solid #e4e6df;
+  padding: 25px;
+  border-radius: 14px;
+}
+
+.restaurant-icon {
+  font-size: 35px;
+}
+
+
+/* RESPONSIVE FOOD PAGE */
+
+@media (max-width: 1000px) {
+
+  .food-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .restaurant-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .restaurant-filters .planner-submit {
+    grid-column: 1 / -1;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .food-grid,
+  .restaurant-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .food-filters {
+    flex-direction: column;
+  }
+
+  .food-section,
+  .restaurant-section {
+    padding: 60px 0;
+  }
+
+  #restaurant-map {
+    height: 300px;
+  }
+
+  .food-card img {
+    height: 250px;
+  }
+
+}
+
+
+/* UPDATED NAVIGATION SPACING */
+
+@media (min-width: 1101px) {
+
+  .nav-links {
+    gap: 18px;
+    font-size: 12px;
+  }
+
+}
+
+@media (max-width: 1100px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 25px;
+    flex-direction: column;
+    align-items: stretch;
+    box-shadow: 0 12px 20px #0002;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+}
+
+/* ==========================================
+   LIQUID GLASS DESIGN
+========================================== */
+
+.inner-page-hero .button-primary,
+.hero .button-primary {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50px;
+
+  color: white;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.1),
+    0 8px 25px rgba(0, 0, 0, 0.15);
+
+  transition: all 0.3s ease;
+}
+
+.inner-page-hero .button-primary:hover,
+.hero .button-primary:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-3px);
+
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.6),
+    0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* LUXURY FLOATING NAVIGATION */
+
+@media (min-width: 1101px) {
+
+  .site-header {
+    position: fixed;
+    top: 18px;
+    left: 3%;
+    width: 94%;
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.82);
+
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 60px;
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  }
+
+  .site-header .nav {
+    padding: 0 24px;
+  }
+
+  .hero,
+  .inner-page-hero {
+    padding-top: 130px;
+  }
+
+}
+
+/* MATCHING LUXURY HERO BUTTONS */
+
+.hero .button,
+.inner-page-hero .button {
+  border-radius: 50px;
+  padding: 17px 28px;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+}
+
+.hero .button:not(.button-primary),
+.inner-page-hero .button:not(.button-primary) {
+  background: rgba(255, 255, 255, 0.06);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: white;
+}
+
+.hero .button:hover,
+.inner-page-hero .button:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* EDITORIAL TYPOGRAPHY */
+
+.hero h1,
+.inner-page-hero h1 {
+  font-weight: 500;
+  letter-spacing: -2px;
+  line-height: 1.05;
+}
+
+.hero h1 em,
+.inner-page-hero h1 em {
+  color: #eac99b;
+  font-weight: 400;
+}
+
+/* PREMIUM NAVIGATION BUTTONS */
+
+.nav-cta,
+.nav-account {
+  border-radius: 50px !important;
+  padding: 12px 22px;
+  transition: all 0.3s ease;
+}
+
+.nav-cta {
+  background: #073d36;
+  box-shadow: 0 4px 15px rgba(7, 61, 54, 0.15);
+}
+
+.nav-account {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.nav-cta:hover,
+.nav-account:hover {
+  transform: translateY(-2px);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px;
+}
+
+::selection {
+  background: #eac99b;
+  color: #073d36;
+}
+
+@media (min-width: 1101px) {
+
+  .site-header {
+    top: 15px;
+    left: 4%;
+    width: 92%;
+
+    background: rgba(255, 255, 255, 0.60);
+
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.8),
+      0 8px 30px rgba(0, 0, 0, 0.06);
+  }
+
+  .site-header .nav {
+    height: 66px;
+    min-height: 66px;
+  }
+
+}
+
+/* ==========================================
+   CEYLON COMPASS
+   LUXURY UI — FINAL DESIGN SYSTEM
+========================================== */
+
+:root {
+  --luxury-green: #073d36;
+  --luxury-gold: #eac99b;
+  --luxury-cream: #fbf9f1;
+  --luxury-border: rgba(7, 61, 54, 0.10);
+  --luxury-shadow: 0 12px 40px rgba(7, 61, 54, 0.06);
+  --luxury-radius: 24px;
+}
+
+body {
+  background-color: var(--luxury-cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px;
+}
+
+::selection {
+  background: var(--luxury-gold);
+  color: var(--luxury-green);
+}
+
+
+/* ==========================================
+   FLOATING GLASS NAVIGATION
+========================================== */
+
+@media (min-width: 1101px) {
+
+  .site-header {
+    position: fixed;
+    top: 16px;
+    left: 3%;
+    width: 94%;
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.68);
+
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 60px;
+
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.8),
+      0 8px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .site-header .nav {
+    height: 68px;
+    min-height: 68px;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .hero,
+  .inner-page-hero {
+    padding-top: 130px;
+  }
+
+}
+
+.nav-links a {
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: #b9633c;
+}
+
+.nav-cta,
+.nav-account {
+  border-radius: 50px !important;
+  transition: all 0.3s ease;
+}
+
+.nav-cta {
+  box-shadow: 0 5px 18px rgba(7, 61, 54, 0.12);
+}
+
+
+/* ==========================================
+   ELEGANT TYPOGRAPHY
+========================================== */
+
+.hero h1,
+.inner-page-hero h1 {
+  font-weight: 500;
+  letter-spacing: -2px;
+  line-height: 1.08;
+}
+
+.hero h1 em,
+.inner-page-hero h1 em {
+  color: var(--luxury-gold);
+  font-weight: 400;
+}
+
+h2 {
+  letter-spacing: -1.2px;
+}
+
+.eyebrow {
+  letter-spacing: 2.5px;
+  font-weight: 700;
+}
+
+
+/* ==========================================
+   LIQUID GLASS HERO BUTTONS
+========================================== */
+
+.hero .button,
+.inner-page-hero .button {
+
+  background: rgba(255, 255, 255, 0.14);
+
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50px;
+
+  color: white;
+
+  padding: 17px 28px;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.15),
+    0 8px 25px rgba(0, 0, 0, 0.12);
+
+  transition: all 0.3s ease;
+}
+
+.hero .button:hover,
+.inner-page-hero .button:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-3px);
+}
+
+
+/* ==========================================
+   GLOBAL BUTTON REFINEMENT
+========================================== */
+
+.button,
+.planner-submit,
+.food-find,
+.food-search-link,
+.activities-panel summary {
+  border-radius: 50px;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+button {
+  cursor: pointer;
+}
+
+.button:hover,
+.planner-submit:hover,
+.food-find:hover {
+  transform: translateY(-2px);
+}
+
+.button:active,
+.planner-submit:active,
+.food-find:active {
+  transform: scale(0.98);
+}
+
+
+/* ==========================================
+   LUXURY CARDS
+========================================== */
+
+.destination-card,
+.food-card,
+.restaurant-card,
+.hotel-card,
+.feature-card,
+.tool-card,
+.weather-card,
+.saved-card,
+.saved-hotel-card,
+.planner-card,
+.trip-card {
+
+  border-radius: var(--luxury-radius);
+
+  border: 1px solid var(--luxury-border);
+
+  box-shadow: var(--luxury-shadow);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.destination-card:hover,
+.food-card:hover,
+.restaurant-card:hover,
+.hotel-card:hover,
+.feature-card:hover,
+.tool-card:hover,
+.saved-card:hover,
+.saved-hotel-card:hover {
+
+  transform: translateY(-5px);
+
+  box-shadow: 0 20px 45px rgba(7, 61, 54, 0.10);
+
+  border-color: rgba(7, 61, 54, 0.18);
+}
+
+
+/* ==========================================
+   CINEMATIC IMAGE EFFECTS
+========================================== */
+
+.destination-card,
+.food-card,
+.hotel-card {
+  overflow: hidden;
+}
+
+.destination-card img,
+.food-card img,
+.hotel-card img {
+  transition: transform 0.6s ease;
+}
+
+.destination-card:hover img,
+.food-card:hover img,
+.hotel-card:hover img {
+  transform: scale(1.035);
+}
+
+.home-stays-image,
+.account-image {
+  border-radius: 28px;
+}
+
+
+/* ==========================================
+   SEARCH BARS AND INPUT FIELDS
+========================================== */
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+
+  border-radius: 14px;
+
+  border: 1px solid rgba(7, 61, 54, 0.14);
+
+  background-color: rgba(255, 255, 255, 0.88);
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+
+  outline: none;
+
+  border-color: rgba(7, 61, 54, 0.55);
+
+  box-shadow: 0 0 0 4px rgba(7, 61, 54, 0.06);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #b9633c;
+  outline-offset: 4px;
+}
+
+
+/* ==========================================
+   FILTER BUTTONS
+========================================== */
+
+.filter-btn,
+.filter-button,
+.food-tag {
+  border-radius: 50px;
+}
+
+.filter-btn,
+.filter-button {
+  transition: all 0.25s ease;
+}
+
+.food-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 7px 13px;
+  background: #f3eee4;
+  color: #99613d;
+  letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   FROSTED GLASS PANELS
+========================================== */
+
+.planner-form,
+.planner-result,
+.weather-result,
+.weather-search,
+.account-form,
+.restaurant-disclaimer {
+
+  background: rgba(255, 255, 255, 0.80);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(7, 61, 54, 0.08);
+
+  border-radius: 24px;
+
+  box-shadow: var(--luxury-shadow);
+}
+
+
+/* ==========================================
+   DESTINATION ACTIVITIES
+========================================== */
+
+.activities-panel summary {
+
+  background: rgba(7, 61, 54, 0.06);
+
+  border: 1px solid rgba(7, 61, 54, 0.08);
+
+  padding: 14px 18px;
+}
+
+.activity-item {
+  padding: 18px 4px;
+}
+
+.activity-item h4 {
+  font-weight: 600;
+}
+
+
+/* ==========================================
+   INTERACTIVE MAPS
+========================================== */
+
+#hotel-map,
+#restaurant-map {
+
+  border-radius: 24px;
+
+  border: 1px solid var(--luxury-border);
+
+  box-shadow: var(--luxury-shadow);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+}
+
+.leaflet-control-zoom {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+
+/* ==========================================
+   RESTAURANT AND FOOD PAGE
+========================================== */
+
+.food-card-content {
+  padding: 28px;
+}
+
+.food-details {
+  border-top-color: rgba(7, 61, 54, 0.08);
+}
+
+.food-find {
+  padding: 15px 22px;
+}
+
+.restaurant-card {
+  background: rgba(255, 255, 255, 0.90);
+}
+
+.restaurant-disclaimer {
+  padding: 20px 24px;
+}
+
+
+/* ==========================================
+   NOTIFICATIONS
+========================================== */
+
+.toast {
+
+  background: rgba(7, 61, 54, 0.92);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  border-radius: 50px;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ==========================================
+   MOBILE REFINEMENTS
+========================================== */
+
+@media (max-width: 1100px) {
+
+  .site-header {
+
+    background: rgba(255, 255, 255, 0.90);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+  }
+
+  .nav-links.open {
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border-radius: 0 0 24px 24px;
+
+    box-shadow: 0 15px 30px rgba(7, 61, 54, 0.08);
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .hero h1,
+  .inner-page-hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .hero .button,
+  .inner-page-hero .button {
+    padding: 14px 22px;
+  }
+
+  .destination-card,
+  .food-card,
+  .restaurant-card,
+  .hotel-card {
+    border-radius: 20px;
+  }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
+
+/* FINAL LUXURY DETAILS */
+
+/* Consistent rounded buttons */
+
+#view-more-hotels,
+#view-more-hotels-btn,
+.view-more-btn,
+.hotel-save,
+.hotel-save-btn {
+  border-radius: 50px;
+  padding: 14px 26px;
+  transition: all 0.3s ease;
+}
+
+/* Champagne gold buttons outside hero sections */
+
+.button-primary {
+  background: #eac99b;
+  color: #073d36;
+  border-radius: 50px;
+}
+
+.button-primary:hover {
+  background: #f2d9b5;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Preserve glass buttons on hero photographs */
+
+.hero .button-primary,
+.inner-page-hero .button-primary {
+  background: rgba(255, 255, 255, 0.14);
+  color: white;
+}
+
+/* More translucent floating navigation */
+
+@media (min-width: 1101px) {
+
+  .site-header {
+    background: rgba(255, 255, 255, 0.48);
+
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+  }
+
+}
+
+/* ==========================================
+   CEYLON COMPASS — LIQUID GLASS EFFECT
+========================================== */
+
+/* Soft atmospheric background */
+
+body {
+  background:
+    radial-gradient(
+      ellipse at 10% 20%,
+      rgba(132, 173, 150, 0.25),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 90% 60%,
+      rgba(234, 201, 155, 0.35),
+      transparent 45%
+    ),
+    #fbf9f1;
+
+  background-attachment: fixed;
+}
+
+
+/* TRANSLUCENT FLOATING NAVIGATION */
+
+.site-header {
+  background: rgba(255, 255, 255, 0.32);
+
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.2),
+    0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+
+/* GLASS CARDS */
+
+.destination-card,
+.food-card,
+.restaurant-card,
+.hotel-card,
+.feature-card,
+.tool-card,
+.weather-card,
+.saved-card,
+.saved-hotel-card,
+.planner-card,
+.planner-form,
+.planner-result,
+.weather-result {
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.65),
+    rgba(255, 255, 255, 0.20)
+  );
+
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 28px;
+
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 5px rgba(255, 255, 255, 0.3),
+    0 12px 35px rgba(7, 61, 54, 0.09);
+}
+
+
+/* LET THE BACKGROUND SHOW THROUGH */
+
+.food-section,
+.restaurant-section {
+  background: transparent;
+}
+
+
+/* LIQUID GLASS BUTTONS */
+
+.button-primary,
+.planner-submit,
+.food-find,
+.nav-cta {
+
+  background: linear-gradient(
+    135deg,
+    rgba(7, 61, 54, 0.92),
+    rgba(55, 110, 91, 0.75)
+  );
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  color: white;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.08),
+    0 6px 20px rgba(7, 61, 54, 0.15);
+}
+
+
+/* CLEAR GLASS OVER PHOTOGRAPHS */
+
+.hero .button,
+.inner-page-hero .button {
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.30),
+    rgba(255, 255, 255, 0.08)
+  );
+
+  backdrop-filter: blur(10px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50px;
+  color: white;
+
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.2),
+    0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+/* GLASS SEARCH FIELDS */
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+
+  background: rgba(255, 255, 255, 0.45);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(7, 61, 54, 0.18);
+  border-radius: 18px;
+
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.7),
+    0 4px 15px rgba(7, 61, 54, 0.04);
+}
+
+/* CHAMPAGNE GOLD LIQUID GLASS BUTTONS */
+
+.hero .button-primary,
+.inner-page-hero .button-primary {
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 224, 178, 0.95),
+    rgba(219, 164, 101, 0.85)
+  );
+
+  color: #073d36;
+
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+
+  border: 1px solid rgba(255, 235, 205, 0.85);
+  border-radius: 50px;
+
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 5px rgba(145, 91, 40, 0.15),
+    0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.hero .button-primary:hover,
+.inner-page-hero .button-primary:hover {
+
+  background: linear-gradient(
+    135deg,
+    #ffe8c5,
+    #eac99b
+  );
+
+  color: #073d36;
+  transform: translateY(-3px);
+}
+/* RICH AMBER LIQUID GLASS BUTTONS */
+
+.hero .button-primary,
+.inner-page-hero .button-primary {
+
+  background: linear-gradient(
+    135deg,
+    #ffba76,
+    #ef9d5a 50%,
+    #df8544
+  );
+
+  color: #073d36;
+
+  border: 1px solid rgba(255, 220, 180, 0.9);
+  border-radius: 50px;
+
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 5px rgba(130, 65, 20, 0.15),
+    0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+.hero .button-primary:hover,
+.inner-page-hero .button-primary:hover {
+
+  background: linear-gradient(
+    135deg,
+    #ffc68c,
+    #f4a45f
+  );
+
+  color: #073d36;
+  transform: translateY(-3px);
+}
+
+/* LUXURY TINTED GLASS NAVIGATION */
+
+.site-header {
+  background: rgba(7, 45, 38, 0.55);
+
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+/* Warm ivory navigation text */
+
+.site-header .nav-links a,
+.site-header .brand,
+.site-header .brand span {
+  color: #fbf9f1;
+}
+
+/* Gold active page and hover effect */
+
+.site-header .nav-links a:hover,
+.site-header .nav-links a.active,
+.site-header .nav-links a.nav-active {
+  color: #ffba76;
+}
+
+/* Brand icon */
+
+.site-header .brand .brand-mark {
+  color: #ef9d5a;
+}
+
+/* Sign In / Sign Out glass button */
+
+.site-header .nav-account {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fbf9f1;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+/* Plan my trip button */
+
+.site-header .nav-cta {
+  background: linear-gradient(135deg, #ffba76, #ef9d5a);
+  color: #073d36;
+}
+
+/* Saved collection counter */
+
+#nav-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fbf9f1;
+}
+
+/* Mobile navigation readability */
+
+@media (max-width: 1100px) {
+  .site-header .nav-links.open {
+    background: #073d36;
+  }
+
+  .site-header .menu-toggle {
+    color: #fbf9f1;
+  }
+}
+
+/* CONSISTENT NAVIGATION ACROSS ALL PAGES */
+
+@media (min-width: 1101px) {
+
+  .site-header .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .site-header .brand {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .site-header .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-left: auto;
+  }
+
+  .site-header .nav-links a {
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .site-header .nav-cta,
+  .site-header .nav-account {
+    flex-shrink: 0;
+    margin-left: 0;
+    padding: 12px 20px;
+    white-space: nowrap;
+  }
+
+}
+
+/* Expand and collapse activities */
+
+.activities-panel summary {
+  font-size: 0;
+}
+
+.activities-panel summary::after {
+  content: "Explore things to do ↓";
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.activities-panel[open] summary::after {
+  content: "Hide activities ↑";
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.activities-panel[open] summary {
+  background: #073d36;
+  color: white;
+}
+
+/* ==========================================
+   LUXURY GLASS TYPOGRAPHY
+========================================== */
+
+.hero h1,
+.inner-page-hero h1 {
+
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #ffffff 30%,
+    #dce5df 65%,
+    #ffffff 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+
+  -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.6);
+}
+
+
+/* AMBER GLASS TYPOGRAPHY */
+
+.hero h1 em,
+.inner-page-hero h1 em {
+
+  background: linear-gradient(
+    180deg,
+    #fff0d5 0%,
+    #ffd19a 30%,
+    #e6a366 65%,
+    #ffdbad 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  -webkit-text-stroke: 0.5px rgba(255, 225, 185, 0.7);
+
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
+}
+
+/* ==================================================
+   SAVED ACTIVITIES & DYNAMIC TRAVEL BUDGET
+================================================== */
+
+
+/* 01. Activity prices on destination cards */
+
+.activity-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #073d36;
+  margin-top: 12px;
+}
+
+.activity-estimate {
+  display: block;
+  font-size: 11px;
+  color: #71847b;
+  margin-bottom: 12px;
+}
+
+
+/* 02. Activity action buttons */
+
+.activity-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.activity-save,
+.activity-update {
+  background: linear-gradient(
+    135deg,
+    #176454,
+    #073d36
+  );
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.activity-save:hover,
+.activity-update:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(7, 61, 54, 0.2);
+}
+
+.activity-save.saved {
+  background: linear-gradient(
+    135deg,
+    #ffba76,
+    #ef9d5a
+  );
+  color: #073d36;
+}
+
+
+/* 03. Saved activities dashboard layout */
+
+#saved-activities-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(260px, 1fr)
+  );
+  gap: 20px;
+}
+
+#saved-activities-list .saved-empty {
+  grid-column: 1 / -1;
+}
+
+
+/* 04. Liquid-glass activity cards */
+
+.adventure-activity-card {
+  min-width: 0;
+  padding: 26px;
+  border-radius: 24px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.35)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow:
+    0 10px 30px rgba(7, 61, 54, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.adventure-activity-icon {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.adventure-activity-card h3 {
+  color: #073d36;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+.adventure-activity-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #65766d;
+}
+
+
+/* 05. Editable activity cost */
+
+.activity-cost-form {
+  margin-top: 20px;
+}
+
+.activity-cost-form label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #073d36;
+  margin-bottom: 8px;
+}
+
+.activity-cost-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(7, 61, 54, 0.05);
+  border: 1px solid rgba(7, 61, 54, 0.12);
+}
+
+.activity-cost-input span {
+  color: #073d36;
+  font-weight: 700;
+  padding-left: 5px;
+}
+
+.activity-cost-input input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 8px 4px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #073d36;
+}
+
+.activity-cost-input input:focus {
+  outline: 2px solid #176454;
+  border-radius: 5px;
+}
+
+
+/* 06. Individual activity group total */
+
+.activity-group-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 0;
+  margin-top: 10px;
+  border-bottom: 1px solid rgba(7, 61, 54, 0.1);
+}
+
+.activity-group-total span {
+  font-size: 12px;
+  color: #71847b;
+}
+
+.activity-group-total strong {
+  font-size: 20px;
+  color: #073d36;
+}
+
+
+/* 07. Traveler count selector */
+
+#budget-traveler-control {
+  margin-bottom: 25px;
+}
+
+#budget-traveler-control label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  color: #073d36;
+  margin-bottom: 10px;
+}
+
+#budget-travelers {
+  width: 120px;
+  padding: 12px 16px;
+  border: 1px solid rgba(7, 61, 54, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  font-family: inherit;
+  font-size: 16px;
+  color: #073d36;
+}
+
+
+/* 08. Budget overview statistics */
+
+.budget-overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.budget-stat {
+  padding: 24px 16px;
+  text-align: center;
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.35)
+  );
+  border: 1px solid rgba(7, 61, 54, 0.08);
+  box-shadow: 0 6px 20px rgba(7, 61, 54, 0.05);
+}
+
+.budget-stat span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #71847b;
+  margin-bottom: 12px;
+}
+
+.budget-stat strong {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  color: #073d36;
+  overflow-wrap: anywhere;
+}
+
+
+/* 09. Main budget total — dark green glass */
+
+.budget-main-total {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 45px 25px;
+  border-radius: 26px;
+  margin-bottom: 25px;
+  color: #fbf9f1;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(255, 186, 118, 0.22),
+      transparent 50%
+    ),
+    linear-gradient(
+      135deg,
+      #176454,
+      #073d36,
+      #042b25
+    );
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 15px 35px rgba(7, 61, 54, 0.18),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.budget-main-total .eyebrow {
+  color: #ffba76;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.budget-main-total h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 6vw, 65px);
+  color: #ffba76;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+.budget-main-total p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* 10. Final budget breakdown */
+
+.budget-final-row {
+  border-top: 2px solid rgba(7, 61, 54, 0.15);
+  padding-top: 18px;
+  margin-top: 12px;
+  font-weight: 700;
+  color: #073d36;
+}
+
+.budget-final-row strong {
+  font-size: 22px;
+}
+
+.budget-disclaimer {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #71847b;
+  margin-top: 15px;
+}
+
+
+/* 11. Mobile responsive design */
+
+@media (max-width: 650px) {
+
+  #saved-activities-list {
+    grid-template-columns: 1fr;
+  }
+
+  .budget-overview {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .budget-stat {
+    padding: 18px;
+  }
+
+  .budget-main-total {
+    padding: 30px 15px;
+  }
+
+  .adventure-activity-card {
+    padding: 20px;
+  }
+
+  .activity-actions {
+    align-items: flex-start;
+  }
+
+  .activity-save {
+    width: 100%;
+  }
+
+}

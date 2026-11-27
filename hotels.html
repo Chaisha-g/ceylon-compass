@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#073d36" />
+
+  <title>Hotels & Stays | Ceylon Compass</title>
+
+  <!-- Leaflet map styling -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <!-- Website styling -->
+  <link rel="stylesheet" href="styles.css" />
+
+
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+
+<script src="supabase-config.js" defer></script>
+
+<script src="cloud-storage.js" defer></script>
+
+<script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header class="site-header" id="home">
+
+    <nav class="nav wrap" aria-label="Main navigation">
+
+      <a class="brand" href="index.html">
+        <span class="brand-mark">✺</span>
+        CEYLON<span>COMPASS</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >☰</button>
+
+      <div class="nav-links" id="nav-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="destinations.html">Explore</a>
+        <a href="index.html#about">Our Island</a>
+
+
+       <a href="hotels.html" class="nav-active">Hotels & Stays</a>
+        <a href="food.html">Local Food</a>
+
+        <a href="weather.html">Weather</a>
+
+        <a href="adventure.html">
+          My Adventure <span id="nav-count">0</span>
+        </a>
+
+       <a class="nav-cta" href="planner.html">
+  Plan my trip ↗
+</a>
+
+      </div>
+<a href="account.html" class="nav-account" id="nav-account">
+  Sign In
+</a>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- PAGE HERO -->
+
+    <section class="inner-page-hero hotels-hero">
+
+      <div class="wrap">
+
+        <p class="eyebrow light">
+          ✦ FIND YOUR HOME AWAY FROM HOME
+        </p>
+
+        <h1>
+          Stay somewhere.<br>
+          <em>Unforgettable.</em>
+        </h1>
+
+        <p>
+          From peaceful mountain retreats to beautiful coastal escapes,
+          discover accommodations across the island of Sri Lanka.
+        </p>
+
+        <a class="button button-primary" href="#stays">
+          Discover stays ↓
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- HOTELS & STAYS -->
+
+    <section class="stays-section" id="stays">
+
+      <div class="wrap">
+
+        <div class="section-top">
+
+          <div>
+
+            <p class="eyebrow">
+              ✦ REST SOMEWHERE REMARKABLE
+            </p>
+
+            <h2>
+              Stay a little <em>longer.</em>
+            </h2>
+
+            <p class="muted">
+              Explore real accommodations, discover their locations,
+              and save your favorite places to stay.
+            </p>
+
+          </div>
+
+          <span class="section-number">
+            HOTELS & STAYS
+          </span>
+
+        </div>
+
+        <!-- ACCOMMODATION FILTERS -->
+
+        <div class="stays-filters">
+
+          <select id="stay-location" aria-label="Choose destination">
+
+            <option value="Ella">Ella</option>
+            <option value="Sigiriya">Sigiriya</option>
+            <option value="Mirissa">Mirissa</option>
+            <option value="Kandy">Kandy</option>
+            <option value="Galle">Galle</option>
+            <option value="Nuwara Eliya">Nuwara Eliya</option>
+
+          </select>
+
+          <select id="stay-type" aria-label="Accommodation type">
+
+            <option value="all">All accommodation types</option>
+            <option value="hotel">Hotels</option>
+            <option value="guest_house">Guesthouses</option>
+            <option value="hostel">Hostels</option>
+            <option value="motel">Motels</option>
+
+          </select>
+
+        </div>
+
+        <!-- API STATUS -->
+
+        <div id="hotel-status" role="status" aria-live="polite">
+
+          Select a destination to explore real accommodations.
+
+        </div>
+
+        <!-- INTERACTIVE MAP -->
+
+        <div
+          id="hotel-map"
+          aria-label="Map of accommodation locations"
+        ></div>
+
+        <!-- HOTEL CARDS -->
+
+        <div class="stays-grid" id="stays-grid"></div>
+
+        <!-- VIEW MORE BUTTON -->
+
+        <div class="hotel-more-container">
+
+          <button id="view-more-hotels" type="button" hidden>
+            View More Hotels ↓
+          </button>
+
+        </div>
+
+        <!-- DATA DISCLAIMER -->
+
+        <p class="stays-note">
+
+          Accommodation information is provided through Geoapify
+          using OpenStreetMap data. Room prices and availability
+          are not provided. Listings are for travel discovery purposes.
+
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- TRIP PLANNER PROMOTION -->
+
+    <section class="feature-band">
+
+      <div class="wrap feature-inner">
+
+        <div>
+
+          <p class="eyebrow light">
+            YOUR JOURNEY STARTS HERE
+          </p>
+
+          <h2>
+            Found your stay?<br>
+            <em>Plan your escape.</em>
+          </h2>
+
+        </div>
+
+        <p>
+          Create your personalized Sri Lankan itinerary
+          and estimate your travel expenses with our trip planner.
+        </p>
+
+        <a class="button button-primary" href="planner.html">
+          Plan my adventure ↗
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="wrap footer-inner">
+
+      <div>
+
+        <a class="brand" href="index.html">
+
+          <span class="brand-mark">✺</span>
+          CEYLON<span>COMPASS</span>
+
+        </a>
+
+        <p>Find your wild side. Discover Sri Lanka.</p>
+
+      </div>
+
+      <p>Made with ♥ for the island of Sri Lanka · CGS 3853</p>
+
+      <a href="#home">Back to top ↑</a>
+
+    </div>
+
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+
+</html>

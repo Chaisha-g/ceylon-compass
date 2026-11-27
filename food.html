@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Local Food | Ceylon Compass</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+
+    <script src="supabase-config.js" defer></script>
+    <script src="cloud-storage.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="food.js" defer></script>
+
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <nav class="nav wrap">
+
+        <a href="index.html" class="brand">
+            <span class="brand-mark">✳</span>
+            CEYLON <span>COMPASS</span>
+        </a>
+
+        <button class="menu-toggle"
+                aria-label="Open navigation"
+                aria-expanded="false">☰</button>
+
+        <div class="nav-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="destinations.html">Explore</a>
+
+            <a href="index.html#about">Our Island</a>
+
+            <a href="hotels.html">Hotels & Stays</a>
+
+            <a href="food.html" class="nav-active">Local Food</a>
+
+            <a href="weather.html">Weather</a>
+
+            <a href="adventure.html">
+                My Adventure <span id="nav-count">0</span>
+            </a>
+
+            <a href="planner.html" class="nav-cta">
+                Plan my trip
+            </a>
+
+            <a href="account.html"
+               id="nav-account"
+               class="nav-account">Sign In</a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<section class="inner-page-hero food-hero">
+
+    <div class="wrap">
+
+        <p class="eyebrow light">
+            A TASTE OF THE ISLAND
+        </p>
+
+        <h1>
+            Discover Sri Lanka.<br>
+            <em>One bite at a time.</em>
+        </h1>
+
+        <p>
+            From sizzling street food to traditional family recipes,
+            discover the authentic flavors that make Sri Lanka unforgettable.
+        </p>
+
+        <a href="#local-dishes"
+           class="button button-primary">
+            Explore local flavors ↓
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="food-section" id="local-dishes">
+
+    <div class="wrap">
+
+        <div class="section-top">
+
+            <div>
+
+                <p class="eyebrow">THE ISLAND'S KITCHEN</p>
+
+                <h2>
+                    Find your next <em>favorite dish.</em>
+                </h2>
+
+                <p class="muted">
+                    Discover traditional dishes, ingredients and local flavors.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="food-filters">
+
+            <select id="food-category">
+
+                <option value="all">All dishes</option>
+                <option value="breakfast">Breakfast</option>
+                <option value="main">Main meals</option>
+                <option value="street">Street food</option>
+                <option value="dessert">Desserts & Snacks</option>
+                <option value="drinks">Drinks</option>
+
+            </select>
+
+            <input type="search"
+                   id="food-search"
+                   placeholder="Search dishes or ingredients..."
+                   aria-label="Search dishes">
+
+        </div>
+
+        <div id="food-grid" class="food-grid"></div>
+
+    </div>
+
+</section>
+
+
+<section class="restaurant-section" id="restaurants">
+
+    <div class="wrap">
+
+        <p class="eyebrow">EAT LIKE A LOCAL</p>
+
+        <h2>
+            Discover <em>local restaurants.</em>
+        </h2>
+
+        <p class="muted">
+            Choose your destination and a dish you would like to try.
+            Explore nearby restaurants and check their menus.
+        </p>
+
+        <div class="restaurant-filters">
+
+            <div class="planner-field">
+
+                <label for="restaurant-location">
+                    Your destination
+                </label>
+
+                <select id="restaurant-location">
+
+                    <option value="ella">Ella</option>
+                    <option value="sigiriya">Sigiriya</option>
+                    <option value="mirissa">Mirissa</option>
+                    <option value="kandy">Kandy</option>
+                    <option value="galle">Galle</option>
+                    <option value="nuwara-eliya">Nuwara Eliya</option>
+                    <option value="colombo">Colombo</option>
+
+                </select>
+
+            </div>
+
+            <div class="planner-field">
+
+                <label for="restaurant-dish">
+                    What would you like to try?
+                </label>
+
+                <select id="restaurant-dish"></select>
+
+            </div>
+
+            <button id="find-restaurants"
+                    class="planner-submit">
+                Find nearby restaurants
+            </button>
+
+        </div>
+
+        <p class="restaurant-disclaimer">
+            Restaurant locations are provided by Geoapify.
+            Individual dish availability, menus and dietary requirements
+            must be confirmed directly with the restaurant.
+        </p>
+
+        <div id="dish-search-link"></div>
+
+        <p id="restaurant-status" aria-live="polite">
+            Select a destination and dish to begin.
+        </p>
+
+        <div id="restaurant-map"></div>
+
+        <div id="restaurant-grid" class="food-grid"></div>
+
+    </div>
+
+</section>
+
+
+<footer class="footer">
+
+    <div class="footer-inner wrap">
+
+        <a href="index.html" class="brand">
+            <span class="brand-mark">✳</span>
+            CEYLON <span>COMPASS</span>
+        </a>
+
+        <p>Discover the island. Create your adventure.</p>
+
+        <p>© 2026 Ceylon Compass</p>
+
+    </div>
+
+</footer>
+
+<div id="toast" class="toast"></div>
+
+</body>
+
+</html>

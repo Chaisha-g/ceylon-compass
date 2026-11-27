@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073d36">
+
+  <title>Live Weather | Ceylon Compass</title>
+  <link rel="stylesheet" href="styles.css">
+
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+
+<script src="supabase-config.js" defer></script>
+
+<script src="cloud-storage.js" defer></script>
+
+<script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header class="site-header" id="home">
+
+    <nav class="nav wrap" aria-label="Main navigation">
+
+      <a class="brand" href="index.html">
+        <span class="brand-mark">✺</span>
+        CEYLON<span>COMPASS</span>
+      </a>
+
+      <button class="menu-toggle"
+        aria-label="Toggle menu"
+        aria-expanded="false">☰</button>
+
+      <div class="nav-links" id="nav-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="destinations.html">Explore</a>
+
+        <a href="index.html#why">Our Island</a>
+
+        <a href="hotels.html">Hotels & Stays</a>
+        <a href="food.html">Local Food</a>
+
+        <a href="weather.html" class="nav-active"
+          aria-current="page">Weather</a>
+
+        <a href="index.html#my-trip">
+          My Adventure <span id="nav-count">0</span>
+        </a>
+
+        <a class="nav-cta" href="planner.html">
+  Plan my trip ↗
+</a>
+      </div>
+<a href="account.html" class="nav-account" id="nav-account">
+  Sign In
+</a>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- WEATHER HERO -->
+
+    <section class="inner-page-hero weather-hero">
+
+      <div class="wrap">
+
+        <p class="eyebrow light">
+          ✦ EVERY SKY TELLS A STORY
+        </p>
+
+        <h1>
+          Chase the sunshine.<br>
+          <em>Embrace the rain.</em>
+        </h1>
+
+        <p>
+          From sunny tropical beaches to cool mountain mornings,
+          discover the current weather across Sri Lanka
+          and prepare for your next adventure.
+        </p>
+
+        <a class="button button-primary" href="#weather">
+          Check live weather ↓
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- LIVE WEATHER -->
+
+    <section id="weather" class="weather-section">
+
+      <div class="wrap">
+
+        <div class="section-top">
+
+          <div>
+
+            <p class="eyebrow">
+              ✦ PLAN WITH CONFIDENCE
+            </p>
+
+            <h2>
+              Weather for your
+              <em>next adventure.</em>
+            </h2>
+
+            <p class="muted">
+              Check current weather conditions across Sri Lanka
+              before planning your journey.
+            </p>
+
+          </div>
+
+          <span class="section-number">
+            LIVE WEATHER
+          </span>
+
+        </div>
+
+        <div class="weather-container">
+
+          <!-- WEATHER SEARCH -->
+
+          <div class="weather-search-box">
+
+            <h3>Where are you heading?</h3>
+
+            <p>
+              Choose a destination or search for a city
+              in Sri Lanka.
+            </p>
+
+            <form id="weather-form">
+
+              <input
+                type="text"
+                id="weather-city"
+                placeholder="Try Ella, Kandy, Colombo..."
+                aria-label="Search for a Sri Lankan city"
+                required
+              >
+
+              <button type="submit" class="weather-button">
+                Check Weather →
+              </button>
+
+            </form>
+
+            <div class="popular-cities">
+
+              <button type="button" data-city="Ella">
+                Ella
+              </button>
+
+              <button type="button" data-city="Kandy">
+                Kandy
+              </button>
+
+              <button type="button" data-city="Sigiriya">
+                Sigiriya
+              </button>
+
+              <button type="button" data-city="Mirissa">
+                Mirissa
+              </button>
+
+              <button type="button" data-city="Galle">
+                Galle
+              </button>
+
+              <button type="button" data-city="Nuwara Eliya">
+                Nuwara Eliya
+              </button>
+
+            </div>
+
+          </div>
+
+          <!-- WEATHER RESULTS -->
+
+          <div class="weather-result"
+            id="weather-result"
+            aria-live="polite">
+
+            <div class="weather-placeholder">
+
+              <span>☀️</span>
+
+              <h3>Your adventure forecast awaits!</h3>
+
+              <p>
+                Search for a Sri Lankan destination
+                to discover its current weather.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <p class="stays-note">
+          Weather data is provided by Open-Meteo.
+          Conditions may change throughout the day.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- TRIP PLANNER PROMOTION -->
+
+    <section class="feature-band">
+
+      <div class="wrap feature-inner">
+
+        <div>
+
+          <p class="eyebrow light">
+            MAKE EVERY MOMENT COUNT
+          </p>
+
+          <h2>
+            Rain or shine.<br>
+            <em>Adventure awaits.</em>
+          </h2>
+
+        </div>
+
+        <p>
+          Turn your travel inspiration into a personalized
+          itinerary and estimated budget with our trip planner.
+        </p>
+
+        <a class="button button-primary"
+          href="index.html#trip-planner">
+          Plan my adventure ↗
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="wrap footer-inner">
+
+      <div>
+
+        <a class="brand" href="index.html">
+          <span class="brand-mark">✺</span>
+          CEYLON<span>COMPASS</span>
+        </a>
+
+        <p>Find your wild side. Discover Sri Lanka.</p>
+
+      </div>
+
+      <p>
+        Made with ♥ for the island of Sri Lanka · CGS 3853
+      </p>
+
+      <a href="#home">Back to top ↑</a>
+
+    </div>
+
+  </footer>
+
+  <div class="toast" id="toast"
+    role="status" aria-live="polite"></div>
+
+</body>
+
+</html>

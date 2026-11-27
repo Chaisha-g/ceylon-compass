@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073d36">
+
+  <title>Trip Planner | Ceylon Compass</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+
+<script src="supabase-config.js" defer></script>
+
+<script src="cloud-storage.js" defer></script>
+
+<script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header class="site-header" id="home">
+
+    <nav class="nav wrap" aria-label="Main navigation">
+
+      <a class="brand" href="index.html">
+        <span class="brand-mark">✺</span>
+        CEYLON<span>COMPASS</span>
+      </a>
+
+      <button class="menu-toggle"
+        aria-label="Toggle menu"
+        aria-expanded="false">☰</button>
+
+      <div class="nav-links" id="nav-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="destinations.html">Explore</a>
+
+        <a href="index.html#why">Our Island</a>
+
+        <a href="hotels.html">Hotels & Stays</a>
+        <a href="food.html">Local Food</a>
+
+        <a href="weather.html">Weather</a>
+        
+        <a href="index.html#my-trip">
+          My Adventure <span id="nav-count">0</span>
+        </a>
+
+  <a class="nav-cta" href="planner.html" aria-current="page">
+  Plan my trip ↗
+</a>
+
+      </div>
+<a href="account.html" class="nav-account" id="nav-account">
+  Sign In
+</a>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- WEATHER HERO -->
+
+    <section class="inner-page-hero planner-hero">
+  <div class="wrap">
+
+    <p class="eyebrow light">
+      ✦ YOUR JOURNEY BEGINS HERE
+    </p>
+
+    <h1>
+      Dream it.<br>
+      <em>Plan it. Live it.</em>
+    </h1>
+
+    <p>
+      Create your personalized Sri Lankan adventure,
+      estimate your travel budget and discover
+      unforgettable experiences.
+    </p>
+
+    <a class="button button-primary" href="#trip-planner">
+      Start planning ↓
+    </a>
+
+  </div>
+</section>
+
+    <!-- LIVE WEATHER -->
+
+    <section class="planner-section" id="trip-planner"> 
+
+  <div class="wrap">
+
+    <div class="section-top">
+      <div>
+        <p class="eyebrow">✦ MAKE EVERY MOMENT COUNT</p>
+
+        <h2>
+          Your journey, <em>your way.</em>
+        </h2>
+
+        <p class="muted">
+          Design your dream Sri Lankan adventure and estimate
+          your travel budget in just a few clicks.
+        </p>
+      </div>
+
+      <span class="section-number">04 / TRIP PLANNER</span>
+    </div>
+
+    <div class="planner-layout">
+
+      <!-- LEFT SIDE: TRIP DETAILS -->
+      <div class="planner-card">
+
+        <h3>Plan your adventure</h3>
+
+        <p class="muted">
+          Tell us a little about your upcoming trip.
+        </p>
+
+        <form id="trip-form">
+
+          <div class="planner-field">
+            <label for="trip-start">Departure date</label>
+            <input type="date" id="trip-start" required>
+          </div>
+
+          <div class="planner-field">
+            <label for="trip-end">Return date</label>
+            <input type="date" id="trip-end" required>
+          </div>
+
+          <div class="planner-field">
+            <label for="trip-travelers">Number of travelers</label>
+            <input
+              type="number"
+              id="trip-travelers"
+              min="1"
+              max="20"
+              value="2"
+              required
+            >
+          </div>
+
+          <div class="planner-field">
+            <label for="trip-style">Travel style</label>
+
+            <select id="trip-style" required>
+              <option value="budget">Budget Explorer</option>
+              <option value="comfort" selected>Comfort Traveler</option>
+              <option value="luxury">Luxury Escape</option>
+            </select>
+          </div>
+
+          <div class="planner-field">
+            <label for="trip-destinations">Destinations</label>
+
+            <select id="trip-destinations" multiple size="6">
+              <option value="Ella">Ella</option>
+              <option value="Sigiriya">Sigiriya</option>
+              <option value="Mirissa">Mirissa</option>
+              <option value="Kandy">Kandy</option>
+              <option value="Galle">Galle</option>
+              <option value="Nuwara Eliya">Nuwara Eliya</option>
+            </select>
+
+            <small>
+              Hold Command (⌘) to select multiple destinations.
+            </small>
+          </div>
+
+          <button type="submit" class="planner-submit">
+            Calculate my adventure →
+          </button>
+
+        </form>
+
+      </div>
+
+      <!-- RIGHT SIDE: RESULTS -->
+      <div class="planner-results" id="planner-results">
+
+        <div class="planner-placeholder">
+          <span class="planner-icon">✈️</span>
+
+          <h3>Your adventure starts here.</h3>
+
+          <p>
+            Fill out your trip details to discover your
+            estimated budget and personalized itinerary.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+    <!-- TRIP PLANNER PROMOTION -->
+
+    <section class="feature-band">
+
+      <div class="wrap feature-inner">
+
+        <div>
+
+          <p class="eyebrow light">
+            MAKE EVERY MOMENT COUNT
+          </p>
+
+          <h2>
+            Rain or shine.<br>
+            <em>Adventure awaits.</em>
+          </h2>
+
+        </div>
+
+        <p>
+          Turn your travel inspiration into a personalized
+          itinerary and estimated budget with our trip planner.
+        </p>
+
+        <a class="button button-primary"
+          href="index.html#trip-planner">
+          Plan my adventure ↗
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="wrap footer-inner">
+
+      <div>
+
+        <a class="brand" href="index.html">
+          <span class="brand-mark">✺</span>
+          CEYLON<span>COMPASS</span>
+        </a>
+
+        <p>Find your wild side. Discover Sri Lanka.</p>
+
+      </div>
+
+      <p>
+        Made with ♥ for the island of Sri Lanka · CGS 3853
+      </p>
+
+      <a href="#home">Back to top ↑</a>
+
+    </div>
+
+  </footer>
+
+  <div class="toast" id="toast"
+    role="status" aria-live="polite"></div>
+
+</body>
+
+</html>

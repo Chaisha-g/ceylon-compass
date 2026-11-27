@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073d36">
+
+  <meta name="description"
+    content="Discover Sri Lanka with Ceylon Compass. Explore destinations, find accommodations, check live weather and plan your perfect adventure.">
+
+  <title>Ceylon Compass | Discover Sri Lanka</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <!-- Supabase JavaScript Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+
+<script src="supabase-config.js" defer></script>
+<script src="cloud-storage.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ==========================================
+       NAVIGATION
+  ========================================== -->
+
+  <header class="site-header" id="home">
+
+    <nav class="nav wrap" aria-label="Main navigation">
+
+      <a class="brand" href="index.html">
+        <span class="brand-mark">✺</span>
+        CEYLON<span>COMPASS</span>
+      </a>
+
+      <button class="menu-toggle"
+        aria-label="Toggle menu"
+        aria-expanded="false">☰</button>
+
+      <div class="nav-links" id="nav-links">
+
+        <a href="index.html" class="nav-active"
+          aria-current="page">Home</a>
+
+        <a href="destinations.html">Explore</a>
+
+        <a href="#why">Our Island</a>
+
+        <a href="hotels.html">Hotels & Stays</a>
+        <a href="food.html">Local Food</a>
+
+        <a href="weather.html">Weather</a>
+
+        <a href="adventure.html">
+          My Adventure <span id="nav-count">0</span>
+        </a>
+
+        <a class="nav-cta" href="planner.html">
+          Plan my trip ↗
+        </a>
+
+      </div>
+      <a href="account.html" class="nav-account" id="nav-account">
+  Sign In
+</a>
+
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- ==========================================
+         HOMEPAGE HERO
+    ========================================== -->
+
+    <section class="hero" aria-labelledby="hero-heading">
+
+      <div class="hero-image" role="img"
+        aria-label="Lush green Sri Lankan tropical landscape">
+      </div>
+
+      <div class="hero-overlay"></div>
+
+      <div class="wrap hero-content">
+
+        <p class="eyebrow light">
+          ✦ THE PEARL OF THE INDIAN OCEAN
+        </p>
+
+        <h1 id="hero-heading">
+          Wild beauty.<br>
+          <em>Endless wonder.</em>
+        </h1>
+
+        <p class="hero-sub">
+          From golden shores to misty highlands,
+          find the Sri Lanka adventure that feels like yours.
+        </p>
+
+        <div class="hero-actions">
+
+          <a class="button button-primary"
+            href="destinations.html">
+            Explore the island <span>↗</span>
+          </a>
+
+          <a class="button button-ghost"
+            href="adventure.html">
+            View my adventure →
+          </a>
+
+        </div>
+
+        <div class="hero-foot">
+          <span>🌴 Tropical escapes</span>
+          <span>⛰️ Mountain trails</span>
+          <span>🐘 Wildlife encounters</span>
+        </div>
+
+      </div>
+
+      <div class="hero-side">
+        6°55′ N &nbsp; 79°52′ E
+        <span>●</span> SRI LANKA
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         OUR ISLAND
+    ========================================== -->
+
+    <section class="intro wrap" id="why">
+
+      <div>
+
+        <p class="eyebrow">
+          AYUBOWAN · WELCOME
+        </p>
+
+        <h2>
+          One little island.<br>
+          <em>A thousand stories.</em>
+        </h2>
+
+      </div>
+
+      <p>
+        Ancient kingdoms, emerald tea country, vibrant
+        coastal towns, and unforgettable wildlife.
+        Your next great story begins here — discover
+        places worth adding to your journey.
+      </p>
+
+    </section>
+
+    <!-- ==========================================
+         FEATURED DESTINATIONS
+    ========================================== -->
+
+    <section class="explore-section" id="explore">
+
+      <div class="wrap">
+
+        <div class="section-top">
+
+          <div>
+
+            <p class="eyebrow">
+              ✦ YOUR NEXT ADVENTURE
+            </p>
+
+            <h2>
+              Find your <em>kind of paradise.</em>
+            </h2>
+
+            <p class="muted">
+              Discover remarkable destinations across
+              Sri Lanka and save the places you love.
+            </p>
+
+          </div>
+
+          <span class="section-number">
+            01 / DISCOVER
+          </span>
+
+        </div>
+
+        <div class="filters" role="group"
+          aria-label="Filter destinations">
+
+          <button class="filter active"
+            data-filter="all" aria-pressed="true">
+            All places <span>06</span>
+          </button>
+
+          <button class="filter"
+            data-filter="nature" aria-pressed="false">
+            🌿 Nature
+          </button>
+
+          <button class="filter"
+            data-filter="beach" aria-pressed="false">
+            🌊 Beaches
+          </button>
+
+          <button class="filter"
+            data-filter="culture" aria-pressed="false">
+            🏛️ Culture
+          </button>
+
+          <label class="search">
+
+            <span aria-hidden="true">⌕</span>
+
+            <input
+              id="search"
+              type="search"
+              placeholder="Search a destination..."
+              aria-label="Search destinations"
+            >
+
+          </label>
+
+        </div>
+
+        <div class="destination-grid"
+          id="destination-grid"
+          aria-live="polite">
+        </div>
+
+        <p class="empty hidden" id="empty-results">
+          No destinations match your search.
+          Try another keyword or category.
+        </p>
+
+        <div style="text-align:center; margin-top:40px;">
+
+          <a class="button button-primary"
+            href="destinations.html">
+            Explore destinations ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         HOTELS & STAYS PREVIEW
+    ========================================== -->
+
+    <section class="home-stays-preview">
+
+      <div class="wrap home-stays-layout">
+
+        <div class="home-stays-image"
+          role="img"
+          aria-label="Scenic Sri Lankan highlands">
+        </div>
+
+        <div class="home-stays-content">
+
+          <p class="eyebrow">
+            ✦ FIND YOUR PERFECT STAY
+          </p>
+
+          <h2>
+            Beautiful places.<br>
+            <em>Memorable stays.</em>
+          </h2>
+
+          <p>
+            Discover real accommodations across Sri Lanka,
+            from peaceful mountain retreats to charming
+            coastal hideaways.
+          </p>
+
+          <div class="home-stays-benefits">
+
+            <span>🏨 Real accommodation listings</span>
+
+            <span>📍 Interactive location map</span>
+
+            <span>♡ Save your favorite stays</span>
+
+          </div>
+
+          <a class="button button-primary"
+            href="hotels.html">
+            Explore Hotels & Stays ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         TRAVEL TOOLS
+    ========================================== -->
+
+    <section class="home-tools-section">
+
+      <div class="wrap">
+
+        <div class="home-tools-heading">
+
+          <p class="eyebrow">
+            ✦ EVERYTHING YOU NEED
+          </p>
+
+          <h2>
+            Travel smarter.<br>
+            <em>Explore further.</em>
+          </h2>
+
+          <p>
+            Everything you need to create your perfect
+            Sri Lankan adventure, all in one place.
+          </p>
+
+        </div>
+
+        <div class="home-tools-grid">
+
+          <!-- LIVE WEATHER -->
+
+          <article class="home-tool-card">
+
+            <span class="home-tool-icon">☀️</span>
+
+            <h3>Live Weather</h3>
+
+            <p>
+              Discover current weather conditions
+              before heading to your next destination.
+            </p>
+
+            <a href="weather.html">
+              Check the weather ↗
+            </a>
+
+          </article>
+
+          <!-- TRIP PLANNER -->
+
+          <article class="home-tool-card">
+
+            <span class="home-tool-icon">✈️</span>
+
+            <h3>Trip Planner</h3>
+
+            <p>
+              Create a personalized itinerary and
+              calculate your estimated travel budget.
+            </p>
+
+            <a href="planner.html">
+              Plan your trip ↗
+            </a>
+
+          </article>
+
+          <!-- MY ADVENTURE -->
+
+          <article class="home-tool-card">
+
+            <span class="home-tool-icon">♡</span>
+
+            <h3>My Adventure</h3>
+
+            <p>
+              Save your favorite destinations and
+              keep your travel inspiration together.
+            </p>
+
+            <a href="adventure.html">
+              View your collection ↗
+            </a>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         FINAL CALL TO ACTION
+    ========================================== -->
+
+    <section class="feature-band">
+
+      <div class="wrap feature-inner">
+
+        <div>
+
+          <p class="eyebrow light">
+            MADE FOR THE CURIOUS
+          </p>
+
+          <h2>
+            Go beyond<br>
+            <em>the ordinary.</em>
+          </h2>
+
+        </div>
+
+        <p>
+          Discover extraordinary destinations, find your
+          perfect stay and create a personalized itinerary.
+          Your Sri Lankan adventure starts with a single step.
+        </p>
+
+        <a class="button button-primary"
+          href="planner.html">
+          Start my adventure ↗
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+  ========================================== -->
+
+  <footer class="footer">
+
+    <div class="wrap footer-inner">
+
+      <div>
+
+        <a class="brand" href="index.html">
+          <span class="brand-mark">✺</span>
+          CEYLON<span>COMPASS</span>
+        </a>
+
+        <p>
+          Find your wild side. Discover Sri Lanka.
+        </p>
+
+      </div>
+
+      <p>
+        Made with ♥ for the island of Sri Lanka · CGS 3853
+      </p>
+
+      <a href="#home">
+        Back to top ↑
+      </a>
+
+    </div>
+
+  </footer>
+
+  <div class="toast" id="toast"
+    role="status" aria-live="polite">
+  </div>
+
+</body>
+
+</html>
